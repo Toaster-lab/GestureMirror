@@ -1,24 +1,32 @@
 #include <ESP32Servo.h>
-/*Here would the servo pins defined
-Servo servo1;
-Servo servo2;
-...
+#include <Wire.h>
+#include <Adafruit_PWMServoDriver.h>
 
-const int SERVO1_PIN = 1;
-const int SERVO1_PIN = 2;
-...
-*/
+Adafruit_PWMServoDriver pca(0x40);
+/// I2C pins
+const int SDA_PIN = 8;
+const int SCL_PIN = 9;
+// Initialize servo
+const uint8_t SERVO1_CH = 0;   
+const uint8_t SERVO2_CH = 8;   
+const uint8_t SERVO3_CH = 9;   
+const uint8_t SERVO4_CH = 10;   
+const uint8_t SERVO5_CH = 11;
 
+// Angel fine tuning
+const int OPEN_ANGLE = 180;
+const int CLOSED_ANGLE = 0;
+// Initializing functions
 void open_hand();
 void closed_hand();
+void setAngle(uint8_t channel, int angle);
 
 void setup() {
-  /*Servo pins would be initialized here
-  Serial.begin(115200);
-  servo1.attach(SERVO1_PIN);
-  servo2.attach(SERVO2_PIN);
-  ...
-  */
+  Serial.begin(115200); // baud rate
+  Wire.begin(SDA_PIN, SCL_PIN);
+  pca.begin();
+  pca.setOscillatorFrequency(27000000); // 27mhz using in adafruit example: internal clock
+  pca.setPWMFreq(50);   // servos want a pulse every 20 ms
 }
 
 void loop() {
@@ -32,20 +40,24 @@ void loop() {
     }
 }
 
-void open_hand(){
-  /*
-  Servo1.write(180);
-  Servo2.write(180);
-  ...
-  */
-
+void open_hand() {
+  setAngle(SERVO1_CH, OPEN_ANGLE);
+  setAngle(SERVO2_CH, OPEN_ANGLE);
+  setAngle(SERVO3_CH, OPEN_ANGLE);
+  setAngle(SERVO4_CH, OPEN_ANGLE);
+  setAngle(SERVO5_CH, OPEN_ANGLE);
 }
 
-void closed_hand(){
-  /*
-  Servo1.write(0);
-  Servo2.write(0);
-  ...
-  */
+void closed_hand() {
+  setAngle(SERVO1_CH, CLOSED_ANGLE);
+  setAngle(SERVO2_CH, CLOSED_ANGLE);
+  setAngle(SERVO3_CH, CLOSED_ANGLE);
+  setAngle(SERVO4_CH, CLOSED_ANGLE);
+  setAngle(SERVO5_CH, CLOSED_ANGLE);
+}
 
+// angel -> pulse length: 0.5 - 2.5 ms
+void setAngle(uint8_t channel, int angle) {
+  int us = map(angle, 0, 180, 500, 2500);
+  pca.writeMicroseconds(channel, us);
 }
