@@ -12,11 +12,11 @@ import time
 from mediapipe.tasks.python.vision import HandLandmarksConnections
 from SAM_optimizer import SAMClassification
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-key_to_number_label = {
-    'closed' : 0,
-    'open' : 1
-}
+# Variables:
+SERIAL_PORT : str = 'COM9'
+CAMERA_INDEX : int = 1
+OPEN_TRESHHOLD : int = 0.35
+
 def load_model(model_path) -> SAMClassification:
     model = SAMClassification()
     model.load_state_dict(torch.load(model_path, weights_only=True))
@@ -36,24 +36,11 @@ def predict(model, tensor) -> bool:
     with torch.no_grad():
         predicition = model(tensor)
         percent = predicition.sigmoid()
-    if percent <= 0.35:  # I want it rather when it is unsure to be open then closed
+    if percent <= OPEN_TRESHHOLD:# I want it rather when it is unsure to be open then closed
         hand_state = 0
     else:
         hand_state = 1
     return bool(hand_state)
-
-def saving_tensor(key, activation_key, label, tensor, new_tensors) -> None:
-    if not label in key_to_number_label:
-        print('Label invalid')
-    else:
-        key_value = key_to_number_label[label]
-        if key == ord(activation_key) or key == ord(activation_key.upper()):
-            if tensor is None:
-                print('No hand detected')
-            else:
-                tensor = torch.cat((tensor.flatten(), torch.tensor([key_value])))
-                new_tensors.append(tensor)
-                print(f"Saved successfully! : {label}")
 
 def load_tensors(file_name):
     if not os.path.exists(file_name) or os.path.getsize(file_name) == 0: #Is file empty??
@@ -81,7 +68,7 @@ def saving_coordinates(result) -> torch.Tensor | None:
     return tensor
 
 def start_capture(pretrained_model):
-    cap = cv.VideoCapture(0)  # CAMERA INDEX, MAYBE NEED TO CHANGE
+    cap = cv.VideoCapture(CAMERA_INDEX)
     if not cap.isOpened():
         raise RuntimeError('Cam could not open')
     options = mp.tasks.vision.HandLandmarkerOptions(
@@ -92,7 +79,7 @@ def start_capture(pretrained_model):
 
 def setting_serial(serial_port):
     esp = None
-    #esp = serial.Serial(serial_port, 115200, timeout=2)
+    esp = serial.Serial(serial_port, 115200, timeout=2)
     time.sleep(3)
     print("Serial opened")
     return esp
@@ -100,10 +87,9 @@ def setting_serial(serial_port):
 def draw_hand(frame, result) -> None:
     height, width, _ = frame.shape
     for hand_index, hand in enumerate(result.hand_landmarks):
-        handeness = result.handedness[hand_index][0]
-        handeness_string = str(handeness.category_name).lower()
+        handeness = str(result.handedness[hand_index][0].category_name).lower()
         cv.putText(
-            frame, handeness_string, (20, 60),
+            frame, handeness, (20, 60),
             cv.FONT_HERSHEY_PLAIN,1,
             (22,0,255),3)
         points = []
@@ -122,11 +108,15 @@ def draw_hand(frame, result) -> None:
                 (255,255,255),1)
 
 def main() -> None:
-    model = load_model(os.path.join(HERE, 'models', 'modelSAM.pth'))
-    pretrained_model_path = os.path.join(HERE, 'models', 'hand_landmarker.task')
-    file_name = os.path.join(HERE, 'data', 'tensor.pt')
+    #loading paths
+    model_path = r'software\models\modelSAM.pth'
+    pretrained_model_path = r'software\models\hand_landmarker.task'
+    file_name = r'software\data\tensor.pt'
+    # loading model
+    model = load_model(model_path=model_path)
+    # loading tensors
     loaded_tensor, new_tensors = load_tensors(file_name)
-    esp = setting_serial('COM9')
+    esp = setting_serial(SERIAL_PORT)
     cap, options = start_capture(pretrained_model_path)
 
     roboticHand_open : bool = True
@@ -160,10 +150,26 @@ def main() -> None:
                 cv.imshow("Hand Classification", frame)
 
                 key = cv.waitKey(1)
-                saving_tensor(key,'x','open',tensor,new_tensors)
-                saving_tensor(key,'z','closed',tensor,new_tensors)
+                if key ==ord('x') or key == ord('X'):
+                    if tensor is None:
+                        print('No hand detected')
+                    else:
+                        tensor = tensor.flatten()
+                        tensor = torch.cat((tensor, torch.tensor([1.0]))) # we are adding a one, so we can say it f. e. a open hand
+                        new_tensors.append(tensor)
+                        print("Saved successfully! : open hand")
+                        print(tensor.shape) # expected: 64 - true - this is just for making sure everything aright
+                if key ==ord('z') or key==ord('Z'):
+                    if tensor is None:
+                        print('No hand detected')
+                    else:
+                        tensor = tensor.flatten()
+                        tensor = torch.cat((tensor, torch.tensor([0.0]))) # we are adding a zero, so we can say it f. e. a closed hand
+                        new_tensors.append(tensor)
+                        print("Saved successfully! : closed hand")
+                        print(tensor.shape) # expected: 64 - true
                 if key == ord("q") or key == ord('Q'):
-                    #esp.write(b'OPEN\n')
+                    esp.write(b'OPEN\n')
                     print('sent open')
                     break
                 if key == ord("c") or key == ord("C"):
@@ -176,10 +182,10 @@ def main() -> None:
                 if mirroring_gesture and personsHand_open is not None:
                     if personsHand_open != roboticHand_open:
                         if personsHand_open:
-                            #esp.write(b'OPEN\n')
+                            esp.write(b'OPEN\n')
                             print('sent open')
                         else:
-                            #esp.write(b'CLOSED\n')
+                            esp.write(b'CLOSED\n')
                             print('sent closed')
                         roboticHand_open = personsHand_open
 
