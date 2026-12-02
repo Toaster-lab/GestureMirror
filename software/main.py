@@ -14,7 +14,7 @@ from SAM_optimizer import SAMClassification
 
 # Variables:
 SERIAL_PORT : str = 'COM9'
-CAMERA_INDEX : int = 1
+CAMERA_INDEX : int = 0
 OPEN_TRESHHOLD : int = 0.35
 
 def load_model(model_path) -> SAMClassification:
