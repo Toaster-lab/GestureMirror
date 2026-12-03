@@ -173,8 +173,10 @@ def main() -> None:
                         print("Saved successfully! : closed hand")
                         print(tensor.shape) # expected: 64 - true
                 if key == ord("q") or key == ord('Q'):
-                    esp.write(b'OPEN\n')
-                    print('sent open')
+                    if USING_ESP32 == True:
+                        esp.write(b'OPEN\n')
+                        print('sent open')
+                    print("quit")
                     break
                 if key == ord("c") or key == ord("C"):
                     mirroring_gesture = not mirroring_gesture
@@ -182,15 +184,22 @@ def main() -> None:
                         print("Mirroring toggled: ON")
                     else:
                         print("Mirroring toggled: OFF")
+                    print(f'ESP32 connected: {USING_ESP32}')
                 # personsHand_open is None until a hand was seen
                 if mirroring_gesture and personsHand_open is not None:
                     if personsHand_open != roboticHand_open:
                         if personsHand_open:
-                            esp.write(b'OPEN\n')
-                            print('sent open')
+                            if USING_ESP32 == True:
+                                esp.write(b'OPEN\n')
+                                print('sent open')
+                            else:
+                                print("ESP NOT CONNECTED: Nothing is mirrored")
                         else:
-                            esp.write(b'CLOSED\n')
-                            print('sent closed')
+                            if USING_ESP32 == True:
+                                esp.write(b'CLOSED\n')
+                                print('sent closed')
+                            else:
+                                print("ESP NOT CONNECTED: nothing is mirrored")
                         roboticHand_open = personsHand_open
 
     finally:

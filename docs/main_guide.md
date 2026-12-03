@@ -6,8 +6,7 @@ python software/main.py
 ## Before you start
 * Webcam is connected and working
 * Dependencies are all installed from step 4 in README.md
-* Optional: ESP32 and robotic hand are connected and ready. *Warning:* The Serial connection is *commented out*! Enable Serial by removing the '#' infront of the Serial lines. Lines affected: 65, 166, 177 and 181 all need to be enabled!!
-* Set the right Serial port on line 127, standard 'COM9'
+* Optional:  ESP32 and robotic hand are connected. Set `USING_ESP32 = True`, `SERIAL_PORT` and `CAMERA_INDEX` at the top of main.py
 
 ## What you see
 * Hand skeleton: MediaPipe model sets landmarks
@@ -25,7 +24,7 @@ Q   | Quit camera and resets hand to open
 ```
 
 ## How to mirror robotic hand
-1. Delete lines that comment out Serial, see *Before you start* for specific lines
+1. Set `USING_ESP32 = True` and the right `SERIAL_PORT` at the top of main.py
 2. Press C to toggle on mirroring 
 3. Make sure you see in the terminal that it is toggled ON or OFF.
 
@@ -46,6 +45,6 @@ The model parameters are saved here: [Model parameters](../software/models/model
 
 ## Troubleshooting
 * 'No hand detected' when saving -> hand not detected in camera's view, so nothing to save
-* Camera doesn't open -> camera not available or you need to change camera index on line 55!!
+* Camera doesn't open -> camera not available or you need to change CAMERA_INDEX at the top of main.py!!
 * Serial error -> wrong COM or ESP32 not available
 * Poor accuracy -> See: [Model limitations](model_limitations.md)

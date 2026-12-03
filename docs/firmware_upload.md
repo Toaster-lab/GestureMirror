@@ -7,6 +7,9 @@
 4. Open *firmware/gesture_mirror/gesture_mirror.ino* in the Arduino IDE.
 
 ### Uploading the firmware
+**Install the ESP32 board package (first time only)**
+Go to Tools → Board → Boards Manager, search "esp32" and install "esp32 by Espressif Systems". Without it "ESP32S3 Dev Module" won't show up in the board list.
+
 **Select the right board type**
 ![Firmware upload 1](images/firmware_upload_1.png)
 
