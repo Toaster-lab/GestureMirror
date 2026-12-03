@@ -5,7 +5,7 @@ PCA9685 16-channel PWM servo driver (Purecrea),1,https://www.galaxus.ch/en/s1/pr
 Power supply Odroid 5V 4A EU,1,https://www.galaxus.ch/en/s1/product/odroid-power-supply-5v-4a-eu-for-xu4hc1-power-supply-electronics-supplies-casing-13158297,13.16,no,"Servos need external power supply, do NOT use ESP32 5V. 4 A covers 5 servos plus the ESP32"
 DC barrel jack (female),1,https://www.galaxus.ch/en/s1/product/purecrea-dc-buchse-female-barrel-jack-55mm-21mm-mit-schraubklemmen-cables-plugs-34239719,12.18,no,To connect the power supply to the servo driver and ESP32
 Capacitor 1000 µF 25 V,1,https://www.galaxus.ch/de/s1/product/purecrea-elektrolyt-kondensator-1000-f-25-v-kondensator-passive-bauelemente-36133402,7.26,no,Place across V+ and GND at the servo driver to smooth out current spikes
-Floss,1,https://www.galaxus.ch/de/s6/product/oral-b-oral-b-essential-floss-50m-waxed-50-m-zahnseide-67017669,0,yes,Cheapest string I can use that is reliable and I tested strength.
+Nylonthread,1,https://www.galaxus.ch/en/s5/product/rayher-perlon-thread-035-mm-smooth-transparent-035-mm-x-500-m-035-mm-50-m-craft-tape-craft-twine-33515728,0,yes,Cheapest string I can use that is reliable and I tested strength.
 Elastic cord,1,https://www.galaxus.ch/en/s12/product/creativ-company-elastic-band-set-1-mm-craft-tape-craft-twine-10079047,7.38,no,To straighten out finger again
 Breadboard,1,https://www.bastelgarage.ch/breadboard-hole-grid-plug-in-board-half-size?search=breadboard,0,yes,"For signal wiring only, servo current does not run through it"
 PETG filament,1,https://www.galaxus.ch/de/s1/product/bambu-lab-petg-basic-yellow-175mm-petg-1000-g-175-mm-filament-52436109,0,yes,"326 g sliced + 15% margin. PETG because it is tougher and doesn't melt as easily"

@@ -16,7 +16,7 @@ Tools: glue, tweezers, side cutters
 * 5 servos
 * PCA9685 servo driver
 * ESP32 board
-* Braided string 
+* Nylonthread 
 * Elastic string 
 * Glue
 
