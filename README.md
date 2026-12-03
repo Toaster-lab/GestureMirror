@@ -1,7 +1,7 @@
 # Gesture Mirror
 My program predicts your gesture, currently only open and closed, and mirrors that onto a robotic hand.
 
-![alt text](cad/photos/image.png)
+<video src="docs/images/shortDemo.mp4" controls width="100%"></video>
 
 
 ## Cost
@@ -41,7 +41,7 @@ How to use main.py? See: [How to use the main.py](docs/main_guide.md)
 
 Model limitations? See: [Model limitations](docs/model_limitations.md)
 
-You can just experiment with this if you want without the robotic hand!
+You can just experiment with the main and other models if you want without the robotic hand. Make sure in main.py the variable `USING_ESP32 : bool = False` !
 
 ## Why did I make this?
 * A passion for machine learning and for building things!
@@ -55,4 +55,4 @@ You can just experiment with this if you want without the robotic hand!
 
 Make with: [Circuit diagram website](https://www.circuit-diagram.org/editor/)
 ## AI DISCLOSURE
-I used AI for research, learning faster, feedback and helping with file paths. For example instead of searching for the proper documentation on something I am trying to learn / fix, I ask Claude to help me understand the Error message and give me in one of my cases, the real documentation of PyTorch of this topic so I can fix this myself. Code or text was NOT written with AI. AI was used for the math side of things when designing the hand! Using AI responsible and not just vibe coding was a big goal of this project and coding is way more fun  by hand! I also used AI to help me with measurements, it was my first CAD project and sometimes was really stuck just on the measurements and it helped me move forward.
+I used AI for research, learning faster, feedback and helping with file paths. For example instead of searching for the proper documentation on something I am trying to learn / fix, I ask Claude to help me understand the Error message and give me in one of my cases, the real documentation of PyTorch of this topic so I can fix this myself. Code or text was NOT written with AI. AI was used for the math side of things when designing the hand! Using AI responsible and not just vibe coding was a big goal of this project and coding is way more fun  by hand! I also used AI to help me with measurements, it was my first CAD project and sometimes was really stuck just on the measurements, like how big should the distance between fingers be and it helped me move forward.

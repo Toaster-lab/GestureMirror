@@ -1,40 +1,104 @@
 # How to assemble my robotic hand
 
-## First finger
+Build time: about 4-5 hours not including printing
 
-### Parts
-* finger segments (3D printed)
-* hinge pins (3D printed)
-* spools (3D printed)
-* Braided string (pulls the finger closed)
-* Elastic string (straightens the finger again)
-* Glue, tweezers, side cutters
+Tools: glue, tweezers, side cutters
 
-### Put the finger together
+## Parts
+* 5 fingers: thumb, index, middle, ring, pinky: 3 Segments each
+* hinge pins (3D printed )
+* 1 long pin (3D printed)
+* palm (3D printed)
+* forearm with servo case (3D printed)
+* 5 spools (3D printed)
+* 2 small servo attachments (3D printed )
+* 3 big servo attachments (3D printed)
+* 5 servos
+* PCA9685 servo driver
+* ESP32 board
+* Braided string 
+* Elastic string 
+* Glue
+
+## Servo order
+* Servo 1: thumb
+* Servo 2: index
+* Servo 3: middle
+* Servo 4: ring
+* Servo 5: pinky
+
+## Fingers
+
+### Step 1: Put the finger together
 **Lay out the three segments and push one pin through each hole**
+
 ![Finger parts](images/finger_parts.jpg)
 
 Do that for all fingers!
 
-### Connect the fingers to the palm
-**Connect the thumb**
+## Palm
 
-![Connect thumb](images\ConnectThumb.jpg)
+### Step 2: Connect the thumb
+![Connect thumb](images/ConnectThumb.jpg)
+
+### Step 3: Connect the other fingers
 **Push the long pin through the hinges**
-![Connect fingers](images\Finger_hand_connection.jpg)
 
-**glue the pin in place**
-![gluing the pins](images/finger_glue.jpg)
+![Connect fingers](images/Finger_hand_connection.jpg)
 
-### Add the string
+### Step 4: Glue the pin in place
+![Gluing the pins](images/finger_glue.jpg)
+
+## Strings
+
+### Step 5: Thread the string
 **Thread the string through the finger and tie a knot in the palm slot. Tweezers help a lot**
-![tying the knot](images/finger_string_knot.jpg)
 
+![Tying the knot](images/finger_string_knot.jpg)
+
+### Step 6: Trim the string
 You need to fine tune how strong the elastic string pulls!
+
 **Cut off the extra string**
-![trimming the string](images/finger_string_trim.jpg)
 
-### Forearm assembly
+![Trimming the string](images/finger_string_trim.jpg)
 
-**Glue palm to forearm**
-![Glue palm](images\GlueForearm.jpg)
+## Forearm
+
+### Step 7: Glue the palm to the forearm
+![Glue palm](images/GlueForearm.jpg)
+
+## Servos
+
+### Step 8: Clip the servo into the mount
+**Clip servo into mount inside the case**
+
+![Servo to base](images/ServoToBase.png)
+
+### Step 9: Clip the attachment onto the servo
+**Clip the right attachment onto the servo**
+
+* Small ones are for the top and bottom servo
+* Bigger ones are for the three in the middle
+
+![Servo to attachment](images/ServoToAttachement.png)
+
+### Step 10: Connect the string at the finger tip
+![Thread string](images/ThreadString.png)
+
+
+**How it should look overall right now**
+
+![Whole hand](images/WholeHand.png)
+
+## Wiring
+
+### Step 11: Place the electronics
+* ESP32 goes into the base
+* PCA9685 goes into the forearm at the bottom
+* Cables for ESP32 and power supply have a hole in the back to put through
+
+### Step 12: Wire everything up
+**Plug the servos into ports 0, 1, 2, 3, 4 on the PCA**
+
+![Wiring diagram](images/wiring_diagram.png)

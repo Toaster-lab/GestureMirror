@@ -16,6 +16,7 @@ from SAM_optimizer import SAMClassification
 SERIAL_PORT : str = 'COM9'
 CAMERA_INDEX : int = 0
 OPEN_TRESHHOLD : int = 0.35
+USING_ESP32 : bool = False
 
 def load_model(model_path) -> SAMClassification:
     model = SAMClassification()
@@ -78,10 +79,13 @@ def start_capture(pretrained_model):
     return cap, options
 
 def setting_serial(serial_port):
-    esp = None
-    esp = serial.Serial(serial_port, 115200, timeout=2)
-    time.sleep(3)
-    print("Serial opened")
+    if USING_ESP32 == True:
+        esp = serial.Serial(serial_port, 115200, timeout=2)
+        time.sleep(3)
+        print("Serial opened")
+    else:
+        esp = None
+        print("ESP32 NOT USED")
     return esp
 
 def draw_hand(frame, result) -> None:

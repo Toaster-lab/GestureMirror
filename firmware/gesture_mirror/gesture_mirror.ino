@@ -8,10 +8,10 @@ const int SDA_PIN = 8;
 const int SCL_PIN = 9;
 // Initialize servo
 const uint8_t SERVO1_CH = 0;   
-const uint8_t SERVO2_CH = 8;   
-const uint8_t SERVO3_CH = 9;   
-const uint8_t SERVO4_CH = 10;   
-const uint8_t SERVO5_CH = 11;
+const uint8_t SERVO2_CH = 1;   
+const uint8_t SERVO3_CH = 2;   
+const uint8_t SERVO4_CH = 3;   
+const uint8_t SERVO5_CH = 4;
 
 // Angel fine tuning
 const int OPEN_ANGLE = 180;
