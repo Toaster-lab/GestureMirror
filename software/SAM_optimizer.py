@@ -82,7 +82,7 @@ def ece(loader, amount_of_bins):
     return metric.compute().item()
 
 def save_model():
-    torch.save(model.state_dict(), r"software\models\modelSAM.pth")
+    torch.save(model.state_dict(), r"software\models\model_sam.pth")
     print('saved!')
 
 amount_epochs = 501

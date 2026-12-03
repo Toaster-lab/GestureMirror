@@ -29,7 +29,7 @@ class HandNN(nn.Module):
         return self.network(x)
 
 # Training state is created in setup() so that importing HandNN
-# (e.g. from savingTensors.py) has no side effects.
+# (e.g. from saving_tensors.py) has no side effects.
 model = entropy_loss = optimizer = train_loader = test_loader = None
 def show_evaluation(i, loss, train_acc, test_acc, ece_calibration):
     print(f'iteration: {i}')

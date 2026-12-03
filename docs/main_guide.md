@@ -33,8 +33,8 @@ Q   | Quit camera and resets hand to open
 Make sure you are really using the right key for the hand state you want to save or else the model is training on wrong data!
 You need to quit with pressing 'q' to actually save the tensors into the file!!
 
-2. To retrain the model on new data just run SAM_optimizer: [This file :)](../software/SAM_optimizer.py) You need a certain test accuracy to actually save the model, this is hard coded and can be changed on line 102. It needs to be 0.96 or more!
-The model parameters are saved here: [Model parameters](../software/models/modelSAM.pth)
+2. To retrain the model on new data just run sam_optimizer: [This file :)](../software/sam_optimizer.py) You need a certain test accuracy to actually save the model, this is hard coded and can be changed on line 102. It needs to be 0.96 or more!
+The model parameters are saved here: [Model parameters](../software/models/model_sam.pth)
 
 ## Useful details
 * The open/closed threshold is 0.35, so it leans to open when unsure and this gave the best results when training and testing!

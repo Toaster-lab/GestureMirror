@@ -1,10 +1,10 @@
 ﻿# Photos
 
 ## Full hand
-![alt text](photos/image.png)
+![Full hand](photos/full_hand.png)
 
 ## Translucent hand
-![alt text](photos/image-2.png)
+![Translucent hand](photos/translucent_hand.png)
 
 ## Forearm
-![alt text](photos/image-1.png)
+![Forearm](photos/forearm.png)

@@ -10,7 +10,7 @@ import os
 import serial
 import time
 from mediapipe.tasks.python.vision import HandLandmarksConnections
-from SAM_optimizer import SAMClassification
+from sam_optimizer import SAMClassification
 
 # Variables:
 SERIAL_PORT : str = 'COM9'
@@ -113,7 +113,7 @@ def draw_hand(frame, result) -> None:
 
 def main() -> None:
     #loading paths
-    model_path = r'software\models\modelSAM.pth'
+    model_path = r'software\models\model_sam.pth'
     pretrained_model_path = r'software\models\hand_landmarker.task'
     file_name = r'software\data\tensor.pt'
     # loading model

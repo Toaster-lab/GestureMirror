@@ -39,12 +39,12 @@ Do that for all fingers!
 ## Palm
 
 ### Step 2: Connect the thumb
-![Connect thumb](images/ConnectThumb.jpg)
+![Connect thumb](images/connect_thumb.jpg)
 
 ### Step 3: Connect the other fingers
 **Push the long pin through the hinges**
 
-![Connect fingers](images/Finger_hand_connection.jpg)
+![Connect fingers](images/finger_hand_connection.jpg)
 
 ### Step 4: Glue the pin in place
 ![Gluing the pins](images/finger_glue.jpg)
@@ -66,14 +66,14 @@ You need to fine tune how strong the elastic string pulls!
 ## Forearm
 
 ### Step 7: Glue the palm to the forearm
-![Glue palm](images/GlueForearm.jpg)
+![Glue palm](images/glue_forearm.jpg)
 
 ## Servos
 
 ### Step 8: Clip the servo into the mount
 **Clip servo into mount inside the case**
 
-![Servo to base](images/ServoToBase.png)
+![Servo to base](images/servo_to_base.png)
 
 ### Step 9: Clip the attachment onto the servo
 **Clip the right attachment onto the servo**
@@ -81,15 +81,15 @@ You need to fine tune how strong the elastic string pulls!
 * Small ones are for the top and bottom servo
 * Bigger ones are for the three in the middle
 
-![Servo to attachment](images/ServoToAttachement.png)
+![Servo to attachment](images/servo_to_attachment.png)
 
 ### Step 10: Connect the string at the finger tip
-![Thread string](images/ThreadString.png)
+![Thread string](images/thread_string.png)
 
 
 **How it should look overall right now**
 
-![Whole hand](images/WholeHand.png)
+![Whole hand](images/whole_hand.png)
 
 ## Wiring
 

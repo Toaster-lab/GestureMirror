@@ -8,7 +8,7 @@ import cv2 as cv
 import mediapipe as mp
 import os
 from mediapipe.tasks.python.vision import HandLandmarksConnections
-from simpleTraining import HandNN
+from simple_training import HandNN
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 key_to_number_label = {
@@ -20,12 +20,6 @@ key_to_number_label = {
     'point' : 5,
     'None' : 6
 }
-def load_model(model_path) -> HandNN:
-    model = HandNN()
-    model.load_state_dict(torch.load(model_path, weights_only=True))
-    model.eval()
-    print('loaded succesfully')
-    return model
 
 def write_text(text,frame) -> None:
     cv.putText(
@@ -34,16 +28,14 @@ def write_text(text,frame) -> None:
         (22,0,255),3)
     cv.imshow
     
-def predict(model, tensor) -> int:
-    with torch.no_grad():
-        return torch.argmax(model(tensor), dim=1).item()
 
-def saving_tensor(key, activation_key, label, tensor, new_tensors) -> None:
+
+def saving_tensor(key, key_stroke, label, tensor, new_tensors) -> None:
     if not label in key_to_number_label:
         print('Label invalid')
     else:
         key_value = key_to_number_label[label]
-        if key == ord(activation_key):
+        if key == ord(key_stroke):
             if tensor is None:
                 print('No hand detected')
             else:
@@ -102,8 +94,7 @@ def draw_hand(frame, result):
                 cv.FONT_HERSHEY_PLAIN, 0.3,
                 (255,255,255),1)
 
-def main() -> None:
-    model = load_model(os.path.join(HERE, 'model_mc.pt'))
+def main():
     pretrained_model_path = os.path.join(HERE, '..', 'models', 'hand_landmarker.task')
     file_name = os.path.join(HERE, 'data.pt')
     loaded_tensor, new_tensors = load_tensors(file_name)
@@ -134,14 +125,6 @@ def main() -> None:
                 saving_tensor(key,'m','None',tensor,new_tensors)
                 if key == ord("q") or key == ord('Q'):
                     break
-                if tensor is not None:
-                    prediction = predict(model,tensor)
-                    # prediction is type int
-                    for key, value in key_to_number_label.items(): # This stops after first match
-                        if value == prediction:
-                            prediction = key
-                            break
-                    write_text(prediction,frame)
                 cv.imshow("Hand Landmarks", frame)
                     
                     

@@ -1,7 +1,7 @@
 # Gesture Mirror
 My program predicts your gesture, currently only open and closed, and mirrors that onto a robotic hand.
 
-<video src="docs/images/shortDemo.mp4" controls width="100%"></video>
+<video src="docs/images/short_demo.mp4" controls width="100%"></video>
 
 
 ## Cost

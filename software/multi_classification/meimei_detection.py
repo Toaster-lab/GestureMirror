@@ -6,9 +6,9 @@ import torch
 import cv2 as cv
 import mediapipe as mp
 from mediapipe.tasks.python.vision import HandLandmarksConnections
-# SAM_optimizer.py lives one folder up, in software/
+# sam_optimizer.py lives one folder up, in software/
 sys.path.append(str(Path(__file__).resolve().parents[1]))
-from SAM_optimizer import SAMClassification
+from sam_optimizer import SAMClassification
 
 MEIMEI_WINDOW = 'Mei Mei says HII!!!'
 
@@ -102,7 +102,7 @@ def show_meimei(image, hand_open, window_open):
 
 def main():
     #loading paths
-    model_path = r'software\models\modelSAM.pth'
+    model_path = r'software\models\model_sam.pth'
     pretrained_model_path = r'software\models\hand_landmarker.task'
     meimei = cv.imread(r'docs\images\meimei.png')
     if meimei is None:
