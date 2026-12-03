@@ -4,7 +4,7 @@ from sklearn.model_selection import train_test_split
 from torch.utils.data import TensorDataset, DataLoader
 
 # loading data:
-data_path = r'software\data\tensor.pt'
+data_path = r'software/data/tensor.pt'
 batch_size = 32
 data = torch.load(data_path, weights_only=True)
 X = data[:, :-1]
@@ -82,7 +82,7 @@ def ece(loader, amount_of_bins):
     return metric.compute().item()
 
 def save_model():
-    torch.save(model.state_dict(), r"software\models\model_sam.pth")
+    torch.save(model.state_dict(), r"software/models/model_sam.pth")
     print('saved!')
 
 amount_epochs = 501
