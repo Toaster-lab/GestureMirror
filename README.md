@@ -8,11 +8,6 @@ https://github.com/user-attachments/assets/92a65403-3dd2-4e3d-b851-16717fd44339
 
 
 
-
-
-## Cost
-Total build cost: *122.27 USD* (see [bom.csv](bom.csv), parts I own is 0)
-
 ## CAD
 * Onshape source (full assembly): [Gesture Mirror on Onshape](https://cad.onshape.com/documents/99f95db162691b3338d57be9/w/9e07927d1d81c1273d6c15ce/e/b8d432711753583c9f4cbdb4)
 * STEP files: [cad/step](cad/step) 
@@ -44,6 +39,8 @@ pip install -r software/requirements.txt
 python software/main.py
 ```
 How to use main.py? See: [How to use the main.py](docs/main_guide.md)
+
+If you want the version with multi-classification(more gestures, but less polished) see: [Multi classification main.py](software/multi_classification/main_guide.md)
 
 Model limitations? See: [Model limitations](docs/model_limitations.md)
 
