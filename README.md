@@ -24,10 +24,10 @@ This project was made using Onshape on the CAD side of things, there where many 
 
 ## How to use this
 1. Build the robotic hand
-see: [assembling robotic hand](docs/assembly.md) NOT DONE
+see: [assembling robotic hand](docs/assembly.md) 
 
 2. Upload the firmware to esp32
-see: [uploading firmware](docs/firmware_upload.md) NOT DONE
+see: [uploading firmware](docs/firmware_upload.md) 
 
 3. Clone the source code to your device
 ```bash

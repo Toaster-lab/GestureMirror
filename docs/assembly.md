@@ -57,16 +57,16 @@ Do that for all fingers!
 ![Tying the knot](images/finger_string_knot.jpg)
 
 ### Step 6: Trim the string
-You need to fine tune how strong the elastic string pulls!
+You need to fine tune how strong the elastic string pulls!!
 
 **Cut off the extra string**
 
-![Trimming the string](images/finger_string_trim.jpg)
+![string](images/finger_string_trim.jpg)
 
 ## Forearm
 
 ### Step 7: Glue the palm to the forearm
-![Glue palm](images/glue_forearm.jpg)
+![glue the palm](images/glue_forearm.jpg)
 
 ## Servos
 
@@ -108,3 +108,5 @@ You need to fine tune how strong the elastic string pulls!
 **How it should look when you are done connecting everything**
 
 ![cable management](images/wiring_cable_management.png)
+
+**You are donneee!!**
