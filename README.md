@@ -1,5 +1,5 @@
 # Gesture Mirror
-My program predicts your gesture, currently only open and closed, and mirrors that onto a robotic hand.
+My program predicts your gesture and mirrors that onto a robotic hand. It can tell open and closed (main.py) or the multi-class gestures open, closed, thumb_up, peace, ok and point (multi_classification).
 
 **Demo video: https://youtu.be/GfjKDE8pJyQ**
 
@@ -47,7 +47,9 @@ How to use main.py? See: [How to use the main.py](docs/main_guide.md)
 
 Model limitations? See: [Model limitations](docs/model_limitations.md)
 
-You can just experiment with the main and other models if you want without the robotic hand. Make sure in main.py the variable `USING_ESP32 : bool = False` !
+`USING_ESP32` in main.py is `False` by default, so you can run it without the robotic hand. When the hand is connected, set `USING_ESP32 : bool = True` at the top of main.py!
+
+Multi-class gestures (open, closed, thumb_up, peace, ok, point)? See: [Multi-class guide](docs/multi_classification_guide.md)
 
 ## Why did I make this?
 * A passion for machine learning and for building things!

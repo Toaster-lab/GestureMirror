@@ -6,7 +6,8 @@ python software/main.py
 ## Before you start
 * Webcam is connected and working
 * Dependencies are all installed from step 4 in README.md
-* Optional:  ESP32 and robotic hand are connected. Set `USING_ESP32 = True`, `SERIAL_PORT` and `CAMERA_INDEX` at the top of main.py
+* Optional:  ESP32 and robotic hand are connected. `USING_ESP32` is `False` by default, so set `USING_ESP32 = True` when the hand is connected. Also set `SERIAL_PORT` and `CAMERA_INDEX` at the top of main.py
+* The firmware for this program is [gesture_mirror.ino](../firmware/gesture_mirror/gesture_mirror.ino) (expects OPEN / CLOSED). The multi-class program needs a different firmware, see: [Multi-class guide](multi_classification_guide.md)
 
 ## What you see
 * Hand skeleton: MediaPipe model sets landmarks
@@ -24,7 +25,7 @@ Q   | Quit camera and resets hand to open
 ```
 
 ## How to mirror robotic hand
-1. Set `USING_ESP32 = True` and the right `SERIAL_PORT` at the top of main.py
+1. Set `USING_ESP32 = True` (default is `False`) and the right `SERIAL_PORT` at the top of main.py
 2. Press C to toggle on mirroring 
 3. Make sure you see in the terminal that it is toggled ON or OFF.
 

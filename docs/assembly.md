@@ -21,11 +21,11 @@ Tools: glue, tweezers, side cutters
 * Glue
 
 ## Servo order
-* Servo 1: thumb
-* Servo 2: index
-* Servo 3: middle
-* Servo 4: ring
-* Servo 5: pinky
+* Servo 1 (channel 0): pinky
+* Servo 2 (channel 1): ring
+* Servo 3 (channel 2): middle
+* Servo 4 (channel 3): index
+* Servo 5 (channel 4): thumb
 
 ## Fingers
 
@@ -103,10 +103,10 @@ You need to fine tune how strong the elastic string pulls!!
 
 0 is the pinky finger and 4 the thumb
 
-![ciring diagram](images/wiring_diagram.png)
+![wiring diagram](images/wiring_diagram.png)
 
 **How it should look when you are done connecting everything**
 
 ![cable management](images/wiring_cable_management.png)
 
-**You are donneee!!**
+**You are done!!**

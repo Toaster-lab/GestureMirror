@@ -108,6 +108,8 @@ void point() {
 }
 
 // angel -> pulse length: 0.5 - 2.5 ms
+// My measured MG90S range was 450 to 2550 us. If a servo buzzes at the end,
+// lower the upper value (2650).
 void setAngle(uint8_t channel, int angle) {
   int us = map(angle, 0, 180, 550, 2650);
   pca.writeMicroseconds(channel, us);

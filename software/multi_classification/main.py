@@ -1,5 +1,5 @@
 # Pipeline: load saved tensors -> open camera -> show hand landmarks -> save tensor with label on keypress
-# Keys: z=open, x=closed, c=thumb_up, v=peace, b=ok, n=point, m=three, ,=None, q = quit and write file
+# Keys: C = send current prediction to the ESP32, Q = quit (opens the hand)
 
 #dependecies:
 #pretrained model used: https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker/index#models
@@ -52,7 +52,6 @@ def write_text(text,frame) -> None:
         frame, text, (10,30),
         cv.FONT_HERSHEY_PLAIN,1,
         (22,0,255),3)
-    cv.imshow
     
 def predict(model, tensor) -> int:
     with torch.no_grad():
@@ -130,6 +129,7 @@ def main() -> None:
     cap, options = start_capture(pretrained_model_path)
     esp = open_serial(COM_PORT)
 
+    prediction = None
     try:
         with mp.tasks.vision.HandLandmarker.create_from_options(options) as landmarker:
             while True:
@@ -157,8 +157,11 @@ def main() -> None:
                     send_prediction("open", esp)
                     break
                 elif key == ord("c") or key == ord("C"):
-                    send_prediction(prediction, esp)
-                    print(f"Prediction sent: {prediction}")
+                    if prediction is not None:
+                        send_prediction(prediction, esp)
+                        print(f"Prediction sent: {prediction}")
+                    else:
+                        print("No prediction yet")
                 cv.imshow("Hand Landmarks", frame)
                          
                     
