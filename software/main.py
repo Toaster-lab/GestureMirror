@@ -16,7 +16,7 @@ from SAM_optimizer import SAMClassification
 SERIAL_PORT : str = 'COM9'
 CAMERA_INDEX : int = 0
 OPEN_TRESHHOLD : int = 0.35
-USING_ESP32 : bool = False
+USING_ESP32 : bool = True
 
 def load_model(model_path) -> SAMClassification:
     model = SAMClassification()

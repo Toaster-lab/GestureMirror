@@ -10,7 +10,6 @@ import os
 from mediapipe.tasks.python.vision import HandLandmarksConnections
 from simple_training import HandNN
 
-HERE = os.path.dirname(os.path.abspath(__file__))
 key_to_number_label = {
     'closed' : 0,
     'open' : 1,
@@ -95,8 +94,8 @@ def draw_hand(frame, result):
                 (255,255,255),1)
 
 def main():
-    pretrained_model_path = os.path.join(HERE, '..', 'models', 'hand_landmarker.task')
-    file_name = os.path.join(HERE, 'data.pt')
+    pretrained_model_path = r'software/models/hand_landmarker.task'
+    file_name = r'software/multi_classification/data.pt'
     loaded_tensor, new_tensors = load_tensors(file_name)
     cap, options = start_capture(pretrained_model_path)
 

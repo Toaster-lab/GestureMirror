@@ -2,9 +2,8 @@ import torch
 from torch import nn
 import os
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-data_file = os.path.join(HERE, 'data.pt')
-model_file = os.path.join(HERE, 'model_mc.pt')
+data_file = r'software/multi_classification/data.pt'
+model_file = r'software/multi_classification/model_mc.pt'
 
 #Hyperparamters:
 batch_size : int = 4

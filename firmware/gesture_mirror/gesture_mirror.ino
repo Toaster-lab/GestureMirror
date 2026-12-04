@@ -58,6 +58,6 @@ void closed_hand() {
 
 // angel -> pulse length: 0.5 - 2.5 ms
 void setAngle(uint8_t channel, int angle) {
-  int us = map(angle, 0, 180, 500, 2500);
+  int us = map(angle, 0, 180, 550, 2650);
   pca.writeMicroseconds(channel, us);
 }
