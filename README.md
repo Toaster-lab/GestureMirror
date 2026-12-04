@@ -1,9 +1,11 @@
 # Gesture Mirror
 My program predicts your gesture, currently only open and closed, and mirrors that onto a robotic hand.
 
+**Demo video: https://youtu.be/GfjKDE8pJyQ**
 
 
-https://github.com/user-attachments/assets/ff783ae1-4346-49ef-9ebd-211f79ce48e9
+https://github.com/user-attachments/assets/92a65403-3dd2-4e3d-b851-16717fd44339
+
 
 
 
@@ -13,7 +15,7 @@ Total build cost: *122.27 USD* (see [bom.csv](bom.csv), parts I own is 0)
 
 ## CAD
 * Onshape source (full assembly): [Gesture Mirror on Onshape](https://cad.onshape.com/documents/99f95db162691b3338d57be9/w/9e07927d1d81c1273d6c15ce/e/b8d432711753583c9f4cbdb4)
-* STEP files: [cad/step](cad/step) - they could be outdated, because of design improvements that happen frequently, please take the online version as the most recent version!!
+* STEP files: [cad/step](cad/step) 
 
 ## How it was made
 This project was made using Onshape on the CAD side of things, there where many research papers read about maschine learning to apply that to my own model and the core software is Python and C++ for the ESP32 control. 
